@@ -46,3 +46,6 @@ instead of causing an error.
 4. Visit a new website – the Forward Stack is cleared.
 
 Keyboard: `Enter` to visit, `Alt + ←` for Back, `Alt + →` for Forward.
+
+## Git Branching Demonstration
+This update demonstrates Git branching and version control.
