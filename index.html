@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser History Simulator – DSA Mini Project</title>
+  <meta name="description" content="Interactive demonstration of browser Back and Forward navigation using two Stacks (LIFO)." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ============ TOP HEADER ============ -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <div>
+        <h1>Browser History Simulator</h1>
+        <p>DSA Mini Project · Stack (LIFO)</p>
+      </div>
+    </div>
+    <nav class="header-nav" aria-label="Sections">
+      <a href="#simulator">Simulator</a>
+      <a href="#stacks">Stacks</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ STATISTICS ============ -->
+    <section class="stats" aria-label="Statistics">
+      <div class="stat-card">
+        <span class="stat-label">Total websites visited</span>
+        <span class="stat-value" id="statVisited">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Back operations</span>
+        <span class="stat-value" id="statBack">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Forward operations</span>
+        <span class="stat-value" id="statForward">0</span>
+      </div>
+      <div class="stat-card stat-current">
+        <span class="stat-label">Current page</span>
+        <span class="stat-value small" id="statCurrent">None</span>
+      </div>
+    </section>
+
+    <!-- ============ CHROME-STYLE BROWSER WINDOW ============ -->
+    <section class="browser" id="simulator" aria-label="Browser simulator">
+      <div class="tab-strip">
+        <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="tab">
+          <span class="tab-icon" id="tabIcon">N</span>
+          <span class="tab-title" id="tabTitle">New Tab</span>
+        </div>
+      </div>
+
+      <form class="toolbar" id="visitForm" autocomplete="off">
+        <button type="button" class="nav-btn" id="backBtn" aria-label="Back" title="Back (Alt + ←)" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+        </button>
+        <button type="button" class="nav-btn" id="forwardBtn" aria-label="Forward" title="Forward (Alt + →)" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+        </button>
+        <div class="address-bar" id="addressBar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg>
+          <input type="text" id="urlInput" placeholder="Enter a website URL, e.g. google.com" aria-label="Website URL" spellcheck="false" />
+        </div>
+        <button type="submit" class="visit-btn" id="visitBtn">Visit</button>
+      </form>
+
+      <div class="samples">
+        <span class="samples-label">Sample websites:</span>
+        <div class="chips" id="sampleChips"></div>
+        <button type="button" class="ghost-btn" id="demoBtn">▶ Run demo</button>
+      </div>
+
+      <div class="viewport" id="viewport" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ STACK VISUALIZATION ============ -->
+    <section class="grid" id="stacks">
+      <article class="panel stack-panel back">
+        <header class="panel-head">
+          <h2>Back Stack</h2>
+          <span class="badge" id="backSize">size 0</span>
+        </header>
+        <p class="panel-sub">peek() → <code id="backPeek">empty</code></p>
+        <div class="stack" id="backStack"></div>
+      </article>
+
+      <article class="panel stack-panel forward">
+        <header class="panel-head">
+          <h2>Forward Stack</h2>
+          <span class="badge" id="forwardSize">size 0</span>
+        </header>
+        <p class="panel-sub">peek() → <code id="forwardPeek">empty</code></p>
+        <div class="stack" id="forwardStack"></div>
+      </article>
+
+      <!-- ============ HISTORY PANEL ============ -->
+      <article class="panel">
+        <header class="panel-head">
+          <h2>History</h2>
+          <button type="button" class="danger-btn" id="clearBtn">Clear History</button>
+        </header>
+        <p class="panel-sub">Every website visited in this session. Click one to visit it again.</p>
+        <ul class="history" id="historyList"></ul>
+      </article>
+
+      <!-- ============ ACTIVITY LOG ============ -->
+      <article class="panel">
+        <header class="panel-head">
+          <h2>Activity Log</h2>
+          <span class="badge" id="logCount">0 entries</span>
+        </header>
+        <p class="panel-sub">Latest stack operations, newest first.</p>
+        <ul class="log" id="logList"></ul>
+      </article>
+    </section>
+
+    <!-- ============ ABOUT PROJECT ============ -->
+    <section class="about" id="about">
+      <h2>About the Project</h2>
+      <p class="about-intro">
+        This project shows how a web browser remembers where you have been. It uses
+        two Stacks, one for the pages behind you and one for the pages ahead of you.
+      </p>
+
+      <div class="about-grid">
+        <div class="about-card">
+          <h3>What is a Stack?</h3>
+          <p>A Stack is a linear data structure where items are added and removed from one end only, called the <strong>TOP</strong>. Think of a pile of plates: you put a plate on top and take a plate from the top.</p>
+        </div>
+        <div class="about-card">
+          <h3>What is LIFO?</h3>
+          <p>LIFO means <strong>Last In, First Out</strong>. The item pushed most recently is the first one popped. The last page you left is the first page the Back button returns to.</p>
+        </div>
+        <div class="about-card">
+          <h3>Why are two stacks used?</h3>
+          <p>One stack can only remember one direction. The <strong>Back Stack</strong> stores pages visited before the current page. The <strong>Forward Stack</strong> stores pages you left by pressing Back, so you can return to them.</p>
+        </div>
+        <div class="about-card">
+          <h3>How Back and Forward work</h3>
+          <ul>
+            <li><strong>Visit:</strong> push the current page to the Back Stack, open the new page, clear the Forward Stack.</li>
+            <li><strong>Back:</strong> push the current page to the Forward Stack, pop the Back Stack and open that page.</li>
+            <li><strong>Forward:</strong> push the current page to the Back Stack, pop the Forward Stack and open that page.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="complexity">
+        <h3>Time Complexity</h3>
+        <table>
+          <thead><tr><th>Operation</th><th>What it does</th><th>Time</th></tr></thead>
+          <tbody>
+            <tr><td><code>push(x)</code></td><td>Add an item to the top</td><td><span class="o1">O(1)</span></td></tr>
+            <tr><td><code>pop()</code></td><td>Remove the top item</td><td><span class="o1">O(1)</span></td></tr>
+            <tr><td><code>peek()</code></td><td>Read the top item without removing it</td><td><span class="o1">O(1)</span></td></tr>
+            <tr><td><code>isEmpty()</code></td><td>Check whether the stack has no items</td><td><span class="o1">O(1)</span></td></tr>
+          </tbody>
+        </table>
+        <p>PUSH and POP only touch the top of the stack, so they take the same time however many pages are stored. Visit, Back and Forward each run in O(1).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    Browser History Simulator · DSA Mini Project · Built with HTML, CSS and vanilla JavaScript
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
